@@ -1,26 +1,32 @@
+"""Find the most frequent character in a piece of text."""
 
-#Finding the character with the highest frequency
 
-def Highest_Freq_char(text):
+def highest_frequency_character(text):
+    """Return (character, count); return (None, 0) for empty text.
 
-    Freq = {}
-    for char in text:
+    If several characters tie, the one appearing first in the text wins.
+    """
+    if not isinstance(text, str):
+        raise TypeError("Text must be a string.")
+    if not text:
+        return None, 0
 
-        if char in Freq:
-            Freq[char] +=1
-        else :
-            Freq[char] = 1
-    highest_Freq = 0
-    highest_Freq_char = None
-    print(Freq.items())
-    for char , count in Freq.items():
+    frequencies = {}
+    for character in text:
+        frequencies[character] = frequencies.get(character, 0) + 1
 
-        if count > highest_Freq:
-            highest_Freq = count
-            highest_Freq_char = char
-            
-    return highest_Freq_char, highest_Freq
+    character = max(frequencies, key=frequencies.get)
+    return character, frequencies[character]
 
-text = (input("Enter your text: "))
-output = Highest_Freq_char(text)
-print("The character with the highest frequency in ", text ,"is ",output)
+
+def main():
+    text = input("Enter some text: ")
+    character, count = highest_frequency_character(text)
+    if character is None:
+        print("You did not enter any text.")
+    else:
+        print(f"The most frequent character is {character!r} ({count} times).")
+
+
+if __name__ == "__main__":
+    main()
