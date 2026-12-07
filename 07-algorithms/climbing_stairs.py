@@ -1,27 +1,37 @@
-def climbingstairs(n: int, seen={1:1, 2:2}) -> int:
-    if n in seen:
-        return seen[n]
+"""Count the ways to climb stairs using steps of one or two."""
 
-    result = climbingstairs(n-1, seen) + climbingstairs(n-2, seen)
-    seen[n] = result
 
-    return result
+def climbing_stairs(number):
+    """Return the number of ways to climb number stairs."""
+    if not isinstance(number, int) or isinstance(number, bool):
+        raise TypeError("Number of stairs must be an integer.")
+    if number < 0:
+        raise ValueError("Number of stairs cannot be negative.")
+    if number == 0:
+        return 1
+
+    previous, current = 1, 1
+    for _ in range(2, number + 1):
+        previous, current = current, previous + current
+    return current
+
 
 def get_integer():
     while True:
         try:
-            num = int(input("Enter an integer greater than or equal to 1: "))
-            if num >= 1:
-                return num
-            print("Number must be at least 1. Enter again.")
+            number = int(input("Enter a non-negative number of stairs: "))
+            if number >= 0:
+                return number
+            print("Number of stairs cannot be negative.")
         except ValueError:
-            print("Invalid input. Enter an integer.")
+            print("Please enter a valid integer.")
+
 
 def main():
-    print("This program calculates the number of ways to climb stairs")
+    print("This program counts the ways to climb stairs.")
     number = get_integer()
-    result = climbingstairs(number)
-    print(f"Number of ways to climb {number} stairs: {result}")
+    print(f"Number of ways to climb {number} stairs: {climbing_stairs(number)}")
 
-if __name__=="__main__":
+
+if __name__ == "__main__":
     main()
