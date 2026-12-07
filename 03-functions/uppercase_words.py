@@ -1,18 +1,15 @@
+"""Print any number of words in uppercase."""
+
+
+def yell(*words):
+    """Return the supplied words in uppercase, separated by spaces."""
+    return " ".join(word.upper() for word in words)
+
+
 def main():
-    yell("This", "is" ,"CS50")
-    yell("This", "was" ,"CS50")
+    print(yell("This", "is", "Python"))
+    print(yell("Functions", "are", "reusable"))
 
 
-
-
-def yell(*words):
-    uppercase = map(str.upper,words)
-    print(*uppercase)
-def yell(*words):
-    uppercased = [word.upper() for word in words]
-    print(*uppercased)
-
-
-
-if __name__=="__main__":
-    main()        
+if __name__ == "__main__":
+    main()
