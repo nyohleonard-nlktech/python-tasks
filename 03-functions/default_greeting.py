@@ -1,9 +1,17 @@
-def main():
-    
-    name = input("what is your name ? ")
-    hello()
+"""Demonstrate a function with a default argument."""
+
 
 def hello(to="world"):
-    print("hello, ",to)
-        
-main()
+    print(f"Hello, {to}!")
+
+
+def main():
+    name = input("What is your name? ").strip()
+    if name:
+        hello(name)
+    else:
+        hello()
+
+
+if __name__ == "__main__":
+    main()
