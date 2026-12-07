@@ -1,18 +1,21 @@
+"""Determine whether an integer is even or odd."""
+
+
+def is_even(number):
+    """Return True if number is divisible by two without a remainder."""
+    return number % 2 == 0
+
+
 def main():
-    x = int(input("what is x "))
-    if is_even(x):
-        print("even")
-    else:
-        print("odd")
+    """Read an integer and print its parity."""
+    try:
+        number = int(input("Enter a whole number: "))
+    except ValueError:
+        print("Please enter a valid whole number.")
+        return
+
+    print("even" if is_even(number) else "odd")
 
 
-def is_even(n):
-    if n % 2 == 0:
-        return True
-    else:
-        return False    
-# we could use return True if n % 2 == else False
-# also  return n % 2 == 0
-
-main()    
-
+if __name__ == "__main__":
+    main()

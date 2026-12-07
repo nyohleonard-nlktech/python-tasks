@@ -1,22 +1,44 @@
-class Flight():
-    def __init__(self,capacity):
+"""Model a flight and prevent it from accepting more passengers than seats."""
+
+
+class Flight:
+    """Represent a flight with a fixed passenger capacity."""
+
+    def __init__(self, capacity):
+        """Create an empty flight with a positive seat capacity."""
+        if not isinstance(capacity, int) or isinstance(capacity, bool):
+            raise TypeError("Capacity must be an integer.")
+        if capacity < 0:
+            raise ValueError("Capacity cannot be negative.")
         self.capacity = capacity
         self.passengers = []
 
     def add_passenger(self, name):
-        if not self.open_seats():
+        """Add a non-empty passenger name if a seat is available."""
+        name = name.strip()
+        if not name:
+            raise ValueError("Passenger name cannot be empty.")
+        if self.open_seats() == 0:
             return False
-        self.passengers.append(name)  
-        return True 
+        self.passengers.append(name)
+        return True
 
     def open_seats(self):
-        return self.capacity - len(self.passengers)    
+        """Return the number of seats that have not been occupied."""
+        return self.capacity - len(self.passengers)
 
-flight = Flight(3)  
 
-people = ["Harry", " Ron", " Hermoine", " Ginny" ]
-for person in people:
-    if flight.add_passenger(person):
-        print(f"Added {person} sucessfully to flight ")
-    else:
-        print(f"No avaliable seat for {person}")  
+def main():
+    """Try to add four passengers to a flight with three seats."""
+    flight = Flight(3)
+    people = ["Harry", "Ron", "Hermione", "Ginny"]
+
+    for person in people:
+        if flight.add_passenger(person):
+            print(f"Added {person} successfully.")
+        else:
+            print(f"No available seat for {person}.")
+
+
+if __name__ == "__main__":
+    main()

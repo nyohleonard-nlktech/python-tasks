@@ -1,44 +1,51 @@
-class Student():
-    def __init__(self,name,house,patronus): #__donda
-        if not name:
-            raise ValueError("Missing name")
-        if house not in ["bafoussam", "mile4","bamenda", "douala"]:
-            raise ValueError("Invalid house")
+"""Demonstrate class methods and object behaviour with a Student class."""
 
+
+VALID_HOUSES = {"bafoussam", "mile4", "bamenda", "douala"}
+
+
+class Student:
+    """Represent a student and a simple patronus choice."""
+
+    def __init__(self, name, house, patronus):
+        """Create a student after validating required details."""
+        name = name.strip()
+        house = house.strip().lower()
+        if not name:
+            raise ValueError("Missing name.")
+        if house not in VALID_HOUSES:
+            raise ValueError("Invalid house.")
         self.name = name
         self.house = house
-        self.patronus = patronus
+        self.patronus = patronus.strip().upper()
 
     def __str__(self):
-        return f"{self.name} from {self.house}" 
+        """Return a short description of the student."""
+        return f"{self.name} from {self.house}"
 
     @classmethod
     def get(cls):
+        """Collect details interactively and construct a Student."""
         name = input("Name: ")
         house = input("House: ")
-        patronus = input("Patronus: ")
+        patronus = input("Patronus (A, B or C): ")
         return cls(name, house, patronus)
 
-
     def charm(self):
-        match self.patronus:
-            case "A":
-                return "💥"
-            case "B":
-                return "💢"
-            case 'C':
-                return "💘"     
-            case _:
-                return "💫"
+        """Return a symbol associated with the selected patronus code."""
+        charms = {"A": "💥", "B": "💢", "C": "💘"}
+        return charms.get(self.patronus, "💫")
 
 
-           
+def main():
+    """Create a student through the class method and show its charm."""
+    try:
+        student = Student.get()
+        print(student)
+        print(student.charm())
+    except ValueError as error:
+        print(f"Could not create student: {error}")
 
-def main ():
-    student = Student.get()
-    print(student)
-    print(student.charm())
-    
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

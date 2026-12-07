@@ -1,23 +1,43 @@
-from turtle import*  
-#load every function in python build in turtle graphics library
+"""Draw colourful spiral artwork with Python's Turtle graphics.
+
+This program requires a desktop graphical environment. It will not run
+in a terminal-only server or some online coding environments.
+"""
+
+
+import turtle
 from colorsys import hsv_to_rgb
 
-speed(0) 
-# maximum drawing speed
-bgcolor("black") #backgroud canava to black
-h = 0 # h is the hue value in HSV Hue is an element of 0 to 1 , so starting at means pure red
 
-for i in range(75): # this loop is responsible for creeting the spiralplus circles
-    color(hsv_to_rgb(h,1,1)) # h is h saturation = 1 for full intensity , value or brigthness equal to 1 for maximumum brigthness
-    
-    h += 0.6
-    #movent of outer curve 
-    left(1) #makes the tutle turn one degree to the left
-    forward(1) # move one pixel forward 
+def draw_spiral(turns=75):
+    """Draw a spiral using a changing hue from the HSV colour model."""
+    screen = turtle.Screen()
+    screen.bgcolor("black")
 
-    for j in range(2):
-        left(2)
-        circle(140)
+    artist = turtle.Turtle()
+    artist.speed(0)
+    artist.hideturtle()
 
-hideturtle()
-done()        
+    hue = 0.0
+    for _ in range(turns):
+        # hsv_to_rgb converts hue, saturation and brightness to RGB values.
+        artist.color(hsv_to_rgb(hue % 1.0, 1.0, 1.0))
+        hue += 0.01
+
+        # Each iteration moves the turtle a little and adds circular curves.
+        artist.left(1)
+        artist.forward(1)
+        for _ in range(2):
+            artist.left(2)
+            artist.circle(140)
+
+    screen.mainloop()
+
+
+def main():
+    """Start the Turtle drawing."""
+    draw_spiral()
+
+
+if __name__ == "__main__":
+    main()

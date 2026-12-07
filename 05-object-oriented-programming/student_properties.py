@@ -1,42 +1,54 @@
-class Student():
-    def __init__(self,name,house): #__donda
-        
+"""Demonstrate classes, properties and validation with a Student object."""
+
+
+VALID_HOUSES = {"bafoussam", "mile4", "bamenda", "douala"}
+
+
+class Student:
+    """Represent a student with a validated name and house."""
+
+    def __init__(self, name, house):
+        """Create a student and validate both attributes."""
         self.name = name
         self.house = house
 
     def __str__(self):
-        return f"{self.name} from {self.house}" 
+        """Return a readable description of the student."""
+        return f"{self.name} from {self.house}"
 
     @property
     def name(self):
+        """Return the student's name."""
         return self._name
 
     @name.setter
-    def name(self,name):
+    def name(self, name):
+        name = name.strip()
         if not name:
-            raise ValueError("Missing name")
-        self._name = name      
+            raise ValueError("Missing name.")
+        self._name = name
 
     @property
     def house(self):
+        """Return the student's house."""
         return self._house
 
     @house.setter
     def house(self, house):
-        if house not in ["bafoussam", "mile4","bamenda", "douala"]:
-            raise ValueError("Invalid house")
-        self._house = house     
+        normalized = house.strip().lower()
+        if normalized not in VALID_HOUSES:
+            raise ValueError("Invalid house.")
+        self._house = normalized
 
 
-def main ():
-    student = get_student()
-    print(student)
+def main():
+    """Collect student details and display the resulting object."""
+    try:
+        student = Student(input("Name: "), input("House: "))
+        print(student)
+    except ValueError as error:
+        print(f"Could not create student: {error}")
 
-def get_student():
-    name = input("Name: ")
-    house = input("House: ")
-    return Student(name, house)
-    
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()
