@@ -1,6 +1,6 @@
 # Python Learning Lab
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![Level](https://img.shields.io/badge/Level-Beginner%20to%20Intermediate-2ea44f)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![Level](https://img.shields.io/badge/Level-Beginner%20to%20Intermediate-2ea44f) [![Python checks](https://github.com/nyohleonard-nlktech/python-tasks/actions/workflows/python-tests.yml/badge.svg?branch=main)](https://github.com/nyohleonard-nlktech/python-tasks/actions/workflows/python-tests.yml)
 
 A practical, example-driven Python learning repository for students starting computer science and programming. It contains small exercises, worked examples, algorithms, object-oriented programming demonstrations, file handling, and mini-projects.
 
@@ -45,6 +45,17 @@ Run scripts from the repository root so relative sample-data paths work as docum
 ## Dependencies
 
 Most lessons use the Python standard library. Selected examples use Pillow, Requests, Cowsay, or Pytest. Install optional packages with `python -m pip install -r requirements.txt`. Tkinter and Turtle need a working desktop GUI environment.
+
+## Automated quality checks
+
+Run the automated tests from the repository root:
+
+```bash
+python -m pip install pytest
+python -m pytest -q
+```
+
+GitHub Actions also checks Python syntax and runs the tests on Python 3.10–3.13 whenever code is pushed to `main` or a pull request targets `main`. See [the test guide](tests/README.md) and [workflow](.github/workflows/python-tests.yml). A green check means these automated checks passed; it does not mean every interactive or optional-dependency example has been manually tested.
 
 ## Repository map
 
