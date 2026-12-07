@@ -108,3 +108,94 @@ def test_decimal_to_base(number, base, expected):
 def test_decimal_to_base_rejects_invalid_arguments(number, base):
     with pytest.raises(ValueError):
         decimal_to_any_base(number, base)
+
+
+from character_frequency import highest_frequency_character
+from climbing_stairs import climbing_stairs
+from decimal_to_roman_numerals import decimal_to_roman
+from matrix_addition import add_matrices
+from quadratic_equation_solver import solve_quadratic
+from uppercase_words import yell
+
+
+@pytest.mark.parametrize(
+    ("number", "expected"),
+    [(0, 1), (1, 1), (2, 2), (3, 3), (5, 8), (10, 89)],
+)
+def test_climbing_stairs(number, expected):
+    assert climbing_stairs(number) == expected
+
+
+def test_climbing_stairs_rejects_negative():
+    with pytest.raises(ValueError):
+        climbing_stairs(-1)
+
+
+def test_climbing_stairs_rejects_non_integer():
+    with pytest.raises(TypeError):
+        climbing_stairs(2.5)
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [("", (None, 0)), ("banana", ("a", 3)), ("abc", ("a", 1)), ("!!??!", ("!", 3))],
+)
+def test_highest_frequency_character(text, expected):
+    assert highest_frequency_character(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("number", "expected"),
+    [(1, "I"), (4, "IV"), (9, "IX"), (58, "LVIII"), (1994, "MCMXCIV"), (3999, "MMMCMXCIX")],
+)
+def test_decimal_to_roman(number, expected):
+    assert decimal_to_roman(number) == expected
+
+
+@pytest.mark.parametrize("number", [0, 4000, -1])
+def test_decimal_to_roman_rejects_out_of_range(number):
+    with pytest.raises(ValueError):
+        decimal_to_roman(number)
+
+
+def test_matrix_addition():
+    first = [[1, 2], [3, 4]]
+    second = [[5, 6], [7, 8]]
+    assert add_matrices(first, second) == [[6, 8], [10, 12]]
+
+
+def test_matrix_addition_rejects_different_row_lengths():
+    with pytest.raises(ValueError):
+        add_matrices([[1, 2]], [[3]])
+
+
+@pytest.mark.parametrize(
+    ("coefficients", "expected"),
+    [
+        ((1, -3, 2), (2, 1)),
+        ((1, 2, 1), (-1, -1)),
+    ],
+)
+def test_quadratic_solver_real_roots(coefficients, expected):
+    roots = solve_quadratic(*coefficients)
+    assert roots[0].real == pytest.approx(expected[0])
+    assert roots[1].real == pytest.approx(expected[1])
+
+
+def test_quadratic_solver_complex_roots():
+    roots = solve_quadratic(1, 0, 1)
+    assert roots[0] == pytest.approx(1j)
+    assert roots[1] == pytest.approx(-1j)
+
+
+def test_quadratic_solver_rejects_zero_a():
+    with pytest.raises(ValueError):
+        solve_quadratic(0, 2, 1)
+
+
+def test_yell_returns_uppercase_words():
+    assert yell("Hello", "python") == "HELLO PYTHON"
+
+
+def test_yell_handles_no_words():
+    assert yell() == ""
