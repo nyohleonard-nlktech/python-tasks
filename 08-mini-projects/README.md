@@ -1,19 +1,16 @@
 # Unit 08 – Mini-projects
 
-**Goal:** Combine multiple programming ideas in programs that feel more complete than a single exercise.
+Combine multiple programming ideas in projects larger than a single exercise.
 
-| Project | What it teaches | Run |
+## Projects
+
+| Project | Overview | Project guide |
 |---|---|---|
-| `player_credit_battle.py` | Input validation, functions, loops, dictionaries, game state | `python 08-mini-projects/player_credit_battle.py` |
-| `turtle_spiral_art.py` | Loops, colour conversion, Turtle graphics | `python 08-mini-projects/turtle_spiral_art.py` |
-| `mission_pong.py` | Classes, event handling, animation loop, collision logic, Tkinter | `python 08-mini-projects/mission_pong.py` |
+| Player Credit Battle | Two-player terminal game using validation, functions, loops, dictionaries and game state | [README](player-credit-battle/README.md) |
+| Turtle Spiral Art | Colourful geometric drawing using Turtle and colour conversion | [README](turtle-spiral-art/README.md) |
+| Mission Pong | Graphical Pong game with obstacles, levels, animation and a computer opponent | [README](mission-pong/README.md) |
 
-## Before running
-
-- Graphical examples require a desktop environment.
-- Tkinter must be available for Mission Pong.
-- Turtle graphics requires a supported GUI environment.
-- The battle game runs in the terminal.
+Run the games from the repository root. The terminal game needs no extra package. Turtle and Tkinter require a working desktop GUI environment.
 
 ## How to study a project
 

@@ -1,9 +1,18 @@
+"""Calculate the square of a number."""
+
+
+def square(number):
+    """Return number multiplied by itself."""
+    return number * number
+
+
 def main():
-    x = int(input("what is x ? "))
-    print("x squared is ", square(x))
+    try:
+        number = int(input("Enter a whole number: "))
+        print(f"{number} squared is {square(number)}.")
+    except ValueError:
+        print("Please enter a valid whole number.")
 
-def square(n):
-    return n  * n    
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

@@ -1,31 +1,21 @@
-from calculator import square
+"""A simple manual test runner for the square() function."""
+
+from square_number import square
+
+
+def test_square():
+    cases = [(2, 4), (3, 9), (-1, 1), (0, 0)]
+    for number, expected in cases:
+        actual = square(number)
+        if actual == expected:
+            print(f"PASS: square({number}) == {expected}")
+        else:
+            print(f"FAIL: square({number}) returned {actual}; expected {expected}")
+
+
 def main():
     test_square()
 
-def test_square():
-    try:
-        assert square(2) == 4
-    except AssertionError:
-        print("4 squared was not 16")
-    try:
-        assert square(3) == 9
-    except AssertionError:
-        print("3 squared was not 9")  
-    try:      
-        assert square(-1) == 1
-    except AssertionError:
-        print("-1 squared was not 1")  
-    try:      
-        assert square(0) == 0
-    except AssertionError:
-        print("0 squared was not 0")    
-    
-    #if square(2) !=4:
-     #   print("2 square was not 4")
-   # if square(3) != 9:
-    #    print("3 square was not 9")
-if __name__ =="__main__":
-    main()      
 
-
-
+if __name__ == "__main__":
+    main()
