@@ -4,7 +4,7 @@
 
 A practical, example-driven Python learning repository for students starting computer science and programming. It contains small exercises, worked examples, algorithms, object-oriented programming demonstrations, file handling, and mini-projects.
 
-**Start:** [START_HERE.md](START_HERE.md) · **Study plan:** [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md) · **Help:** [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)
+**Start:** [START_HERE.md](START_HERE.md) · **Study plan:** [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md) · **Student workbook:** [docs/STUDENT_WORKBOOK.md](docs/STUDENT_WORKBOOK.md) · **Teacher guide:** [docs/TEACHER_GUIDE.md](docs/TEACHER_GUIDE.md) · **Help:** [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)
 
 ## Learning units
 
@@ -60,10 +60,20 @@ GitHub Actions also checks Python syntax and runs the tests on Python 3.10–3.1
 ## Repository map
 
 - `01-...` through `08-...`: ordered learning units.
-- `docs/`: setup, glossary, and troubleshooting.
+- `docs/`: installation, glossary, troubleshooting, student workbook, teacher guide, assessment rubric, code style, debugging guide, quick reference, project ideas and learning path.
 - `assets/`: sample data, media, and SVG learning diagrams.
 
 Some scripts are small demonstrations and a few older experiments are imperfect; the unit guides identify known unfinished examples. Treat them as material to inspect and improve, not production-ready software.
+
+## Learning resources
+
+- [Student workbook](docs/STUDENT_WORKBOOK.md) – learning record and study method.
+- [Teacher guide](docs/TEACHER_GUIDE.md) – suggested 12-week teaching sequence.
+- [Assessment rubric](docs/ASSESSMENT_RUBRIC.md) – practical project assessment.
+- [Quick reference](docs/QUICK_REFERENCE.md) – common Python syntax.
+- [Debugging guide](docs/DEBUGGING_GUIDE.md) – understand common errors.
+- [Project ideas](docs/PROJECT_IDEAS.md) – progressively harder projects.
+- Each unit now has an `EXERCISES.md` practice sheet alongside its README.
 
 ## Contributing
 
